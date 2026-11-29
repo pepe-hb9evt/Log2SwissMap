@@ -1,0 +1,23 @@
+# Allow-list: ignore everything, then allow each file explicitly (see CLAUDE.md G17)
+*
+!*/
+
+# Root
+!.gitignore
+!.gitattributes
+!CLAUDE.md
+
+# Folder data
+!data/README.md
+!data/raw/ortschaftenverzeichnis_plz_2056.csv.zip
+!data/raw/ortschaftenverzeichnis_plz_4326.csv.zip
+!data/raw/swissboundaries3d_2026-01_2056_5728.gpkg.zip
+!data/raw/swissnames3d_2026_2056.csv.zip
+!data/raw/swiss-map-vector1000_2056.gpkg.zip
+!data/raw/uska-hb-voice-repeaters_2026-11-18.json
+
+# Folder design
+!design/Funktionsbeschreibung.md
+!design/Technische-Umsetzung.md
+
+
