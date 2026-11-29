@@ -6,6 +6,8 @@
 !.gitignore
 !.gitattributes
 !CLAUDE.md
+!README_deutsch_german.md
+!README.md
 
 # Folder data
 !data/README.md
