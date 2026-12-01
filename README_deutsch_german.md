@@ -1,12 +1,19 @@
 # Log2SwissMap - in Entwicklung
 
-Amateurfunk (und CB): Ziesl ist ein Programm, das eine Log-Datei (ADIF, Cabrillo oder CSV) einliest und die Funkverbindungen innerhalb der Schweiz und Liechtensteins auf einer Karte darstellt, vorausgesetzt, das Log enthält Standortangaben der Funkpartner (z. B. Postleitzahl, Ortschaftsname, Kantonskürzel, QTH-Locator oder Koordinaten).
+Amateurfunk (und CB): Ziel dieses Projekts ist ein Programm, das eine Log-Datei (ADIF, Cabrillo oder CSV) einliest und die Funkverbindungen innerhalb der Schweiz und Liechtensteins auf einer Karte darstellt, vorausgesetzt, das Log enthält Standortangaben der Funkpartner (z. B. Postleitzahl, Ortschaftsname, Kantonskürzel, QTH-Locator oder Koordinaten).
 
 <br>
 
 ## Stand des Projekts
 
-Die Spezifikation ist verfasst (siehe `design/Funktionsbeschreibung.md` und `design/Technische-Umsetzung.md`). Als Nächstes steht die Entwicklung an. Ein lauffähiges Programm gibt es noch nicht.
+Die Spezifikation ist verfasst (siehe `design/Funktionsbeschreibung.md` und `design/Technische-Umsetzung.md`). Die Entwicklung hat begonnen: Version 0.02.00 umfasst die Entwicklungsetappe EE 1 (Standorte aus Postleitzahl, Ortschafts- oder Gemeindename, auch in anderen Landessprachen, sowie Kantonskürzel oder Kantonsname).
+
+In Kürze werden folgen:
+
+- Standortangabe als Locator und Koordinaten auswerten können (EE 2),
+- Standortangabe aus Teilnehmerliste auswerten können (EE 3),
+- SOTA-Logs und Bergnamen auswerten können (EE 4),
+- Relaisverbindungen richtig darstellen können (EE 5).
 
 <br>
 
@@ -16,8 +23,8 @@ Der Autor hat sich bewusst entschieden, gewisse Dokumente in seiner Muttersprach
 
 - `README.md` -- Englische Übersetzung des deutschsprachigen Originals (`README_deutsch_german.md`).
 - GEPLANT: `DOCUMENTATION.md` -- Englische Übersetzung des deutschsprachigen Originals (`DOCUMENTATION_deutsch_german.md`).
-- GEPLANT: Kommentare im Programm-Code -- Alles in Englisch.
-- GEPLANT: Benutzeroberfläche des Programms -- Deutsch und Englisch (umschaltbar).
+- Kommentare im Programm-Code -- Alles in Englisch.
+- GEPLANT: Benutzeroberfläche des Programms -- Deutsch und Englisch (umschaltbar). Während der frühen Entwicklung nur Englisch.
 - Spezifikation (Spec-Driven Development) in `design/Funktionsbeschreibung.md` und `design/Technische-Umsetzung.md` -- Nur auf Deutsch vorhanden.
 
 <br>
@@ -36,36 +43,46 @@ Grundlegende Arbeitsregeln für die AI sind im Dokument `CLAUDE.md` geregelt.
 
 ## Ordnerstruktur
 
-```
-Log2SwissMap/
-├── CLAUDE.md                        # Regeln für Claude
-├── README_deutsch_german.md         # Diese Datei
-├── README.md                        # Englische Übersetzung dieser Datei
-├── CHANGELOG_deutsch_german.md      # Änderungsprotokoll. Nicht im Repository
-├── .gitignore                       # Allow-List der Dateien im Repository
-├── .gitattributes                   # Git-Einstellungen (Zeilenenden)
-├── data/                            # Referenzdaten (nicht verändern)
-│   ├── README.md                    # Inhalt, Quellen und Lizenzen der Daten
-│   ├── sec-zip-list.csv             # Postleitzahlen CH/FL mit LV95-Koordinaten. Nicht im Repository
-│   ├── SEC2026_Relais-Liste.csv     # Relais-Liste SEC 2026. Nicht im Repository
-│   ├── SEC2026_Relais-Liste.md      # Relais-Liste als Markdown-Tabelle. Nicht im Repository
-│   └── raw/                         # Unveränderte Quelldaten
-│       ├── ortschaftenverzeichnis_plz_2056.csv.zip       # swisstopo, Postleitzahlen (LV95)
-│       ├── ortschaftenverzeichnis_plz_4326.csv.zip       # swisstopo, Postleitzahlen (WGS84)
-│       ├── swissboundaries3d_2026-01_2056_5728.gpkg.zip  # swisstopo, Grenzen
-│       ├── swissnames3d_2026_2056.csv.zip                # swisstopo, geografische Namen
-│       ├── swiss-map-vector1000_2056.gpkg.zip            # swisstopo, Seen und Flüsse
-│       ├── uska-hb-voice-repeaters_2026-11-18.json       # USKA, Relais-Liste
-│       └── SEC2026_relais-liste als video.mpg            # Quelle der SEC-Relais-Liste. Nicht im Repository
-├── design/                          # Eigene Spezifikationen
-│   ├── Funktionsbeschreibung.md     # Funktionsbeschreibung mit Nummern Dnnn
-│   └── Technische-Umsetzung.md      # Technische Umsetzung mit Nummern Tnnn
-└── test/                            # Ergebnisse von Abklärungen. Nicht im Repository
-    ├── README.md
-    ├── T803-Probekarte_*.svg        # Probekarten zur Vereinfachung der Kartendaten
-    ├── T806_check_transformations.py  # Prüfung der Koordinaten-Umrechnungen
-    └── T806-Referenzpunkte.csv      # Referenzpunkte von swisstopo REFRAME
-```
+| Ordner und Dateien                                    | Erläuterung                                                  |
+| ----------------------------------------------------- | ------------------------------------------------------------ |
+| -- CLAUDE.md                                          | Regeln für Claude AI                                         |
+| -- README_deutsch_german.md                           | Diese Datei                                                  |
+| -- README.md                                          | Englische Übersetzung dieser Datei                           |
+| -- LICENSE                                            | Lizenz (MIT) und Lizenzen Fremdmaterial                      |
+| -- .gitignore                                         | Allow-List der Dateien im Repository                         |
+| -- .gitattributes                                     | Git-Einstellungen (Zeilenenden)                              |
+| -- log2swissmap.py                                    | Das Programm                                                 |
+| -- **data/**                                          | Referenzdaten (nicht verändern)                              |
+| -- -- README.md                                       | Inhalt, Quellen und Lizenzen der Daten in diesem Unterordner |
+| -- -- **raw/**                                        | Unveränderte Quelldaten                                      |
+| -- -- -- ortschaftenverzeichnis_plz_2056.csv.zip      | swisstopo, Postleitzahlen (LV95)                             |
+| -- -- -- ortschaftenverzeichnis_plz_4326.csv.zip      | swisstopo, Postleitzahlen (WGS84)                            |
+| -- -- -- swissboundaries3d_2026-01_2056_5728.gpkg.zip | swisstopo, Grenzen                                           |
+| -- -- -- swissnames3d_2026_2056.csv.zip               | swisstopo, geografische Namen                                |
+| -- -- -- swiss-map-vector1000_2056.gpkg.zip           | swisstopo, Seen und Flüsse                                   |
+| -- -- -- uska-hb-voice-repeaters_2026-11-18.json      | USKA, Relais-Liste                                           |
+| -- **design/**                                        | Eigene Spezifikationen                                       |
+| -- -- README.md                                       | Inhalt des Ordners                                           |
+| -- -- Funktionsbeschreibung.md                        | Funktionsbeschreibung mit Nummern Dnnn                       |
+| -- -- Technische-Umsetzung.md                         | Technische Umsetzung mit Nummern Tnnn                        |
+| -- **studies/**                                       | Abklärungen und Probekarten. Nicht im Repository             |
+| -- **tests/**                                         | Automatische Tests                                           |
+| -- -- README.md                                       | Inhalt des Ordners und Aufruf der Tests                      |
+| -- -- test_core.py                                    | Tests der Programmlogik (unittest)                           |
+| -- -- reference/                                      | Test-Logs mit erfundenen Rufzeichen (ADIF, CSV, Cabrillo)    |
+
+<br>
+
+## Schnellstart
+
+1. Python 3.8 oder neuer installieren (unter Windows mit der Option „tcl/tk and IDLE“, sie ist standardmässig gewählt).
+2. matplotlib installieren: `python -m pip install matplotlib`
+3. Programm im Projektordner starten: `python log2swissmap.py`
+4. Mit „Open log file...“ ein Log (ADIF, Cabrillo oder CSV) öffnen, die Spalten zuordnen und mit „Confirm and draw map“ die Karte zeichnen. Unklare Standorte lassen sich vor dem Zeichnen in einer Tabelle präzisieren.
+
+Beim ersten Start bereitet das Programm die Kartendaten aus den Dateien in `data/raw/` auf (einige Sekunden) und legt sie zusammen mit den Einstellungen in `%APPDATA%\log2swissmap\` ab (macOS: `~/Library/Application Support/log2swissmap/`, Linux: `~/.config/log2swissmap/`).
+
+Tests ausführen: `python -m unittest discover tests`
 
 <br>
 
@@ -85,3 +102,10 @@ Fremdmaterial ist davon ausgenommen und steht unter den Bedingungen der jeweilig
 
 Pepe HB9EVT, https://github.com/pepe-hb9evt<br>
 mit Unterstützung durch die KI Claude von Anthropic<br>(vgl. Kapitel "Spec-Driven Development with an AI").
+
+<br>
+
+## Ist dir dieses Tool einen Kaffee wert?
+
+Wenn dir diese Software gefällt und du sie wiederkehrend verwendest, würde sich der Autor über einen Batzen in seine Kaffeekasse sowie eine kurze Nachricht freuen:<br>
+https://buymeacoffee.com/pepe.hb9evt

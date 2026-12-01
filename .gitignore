@@ -8,6 +8,8 @@
 !CLAUDE.md
 !README_deutsch_german.md
 !README.md
+!LICENSE
+!log2swissmap.py
 
 # Folder data
 !data/README.md
@@ -19,7 +21,14 @@
 !data/raw/uska-hb-voice-repeaters_2026-11-18.json
 
 # Folder design
+!design/README.md
 !design/Funktionsbeschreibung.md
 !design/Technische-Umsetzung.md
 
-
+# Folder tests
+!tests/README.md
+!tests/test_core.py
+!tests/reference/sample.adi
+!tests/reference/sample.CSV
+!tests/reference/sample.cbr
+!tests/reference/sample_portable.adi

@@ -33,7 +33,7 @@
 |---|---|
 | D010 | Programmversion: Sie hat die Form `MAJOR.MINOR.PATCH`; MINOR und PATCH sind von Beginn an zweistellig. Vor der ersten finalen Version gilt `0.xx.yy` (erste Version `0.01.00`), danach `1.xx.yy`. |
 | D011 | MAJOR wird erhöht, wenn sich das Format der Parameterdatei (D018) so ändert, dass ältere Parameterdateien nicht mehr eingelesen werden können. MINOR wird bei neuen Funktionen erhöht, PATCH bei Fehlerkorrekturen. |
-| D012 | Die Versionsnummer wird in der Statuszeile der Benutzeroberfläche und auf der Karte angezeigt (D048) und in jeden Eintrag des Changelogs geschrieben (technisch: T007). Git-Tags setzt der Benutzer selbst (vgl. B25). |
+| D012 | Die Versionsnummer wird in der Statuszeile der Benutzeroberfläche (unten rechts in der Form `log2swissmap Version 0.02.00`) und auf der Karte angezeigt (D048) und in jeden Eintrag des Changelogs geschrieben (technisch: T007). Git-Tags setzt der Benutzer selbst (vgl. B25). |
 
 ---
 
@@ -46,6 +46,7 @@
 | D013 | Das Programm ist ein Python-Programm. |
 | D014 | Die Bedienung erfolgt über eine grafische Benutzeroberfläche (Fenster mit Knöpfen; technisch: T005). |
 | D015 | Unterstützt wird Windows. |
+| D015A | (Wunsch) Das Programm läuft auch unter macOS und Linux. |
 | D016 | Der Programmname ist „log2swissmap“, die Programmdatei heisst `log2swissmap.py`. |
 | D017 | Das Programm läuft offline; alle benötigten Daten liegen lokal vor. Ein Knopf „Daten aktualisieren“ lädt bei Bedarf die aktuellen Rohdaten von swisstopo herunter und bereitet sie neu auf (T012, T039). |
 | D018 | Das Programm darf eigene Dateien erstellen. Es speichert seine Einstellungen (z. B. gewählte Markierung und Strichart, letzte Spaltenzuordnung) und verwendet sie beim nächsten Start wieder (technisch: T040). |
@@ -74,6 +75,7 @@
 | D023 | Das Programm fordert den Benutzer auf, eine Log-Datei mit den Logging-Daten anzugeben. Zulässig sind die Formate ADIF, Cabrillo und CSV (technisch: T021 bis T024). Das Programm liest die Datei ein. |
 | D024 | In keinem dieser Formate ist einheitlich festgelegt, wie das Feld bzw. die Spalte für das Rufzeichen, die Postleitzahl oder die Ortschaft heissen muss. Daher müssen die für dieses Programm relevanten Spalten zugeordnet werden (Kapitel 7). |
 | D025 | Insbesondere kann das Programm das Datenformat des SEC-HTML-Loggers auswerten. Dazu gehören die Angaben der Form `Schlüssel = Wert` im ADIF-Feld `NOTES` (z. B. `HisPLZ = 1003`). Sie erscheinen in der Spaltenzuordnung als eigene Spalten (technisch: T029). |
+| D023A | Nach dem Start zeigt das Programm einen Startbildschirm in grosser Schrift mit dem Text „Welcome to Log2SwissMap by HB9EVT“, der URL der Bezugsquelle (D048), einem kurzen Hinweis zum Zweck des Programms, den zwei grossen Knöpfen „Log-Datei öffnen“ und „Daten aktualisieren“ (D017) und darunter dem Hinweis auf die Kaffeekasse des Autors mit der URL https://buymeacoffee.com/pepe.hb9evt. Beide URLs sind Links, die die webpage im Standard-Browser öffnen. |
 | D026 | Kann die Datei nicht gelesen werden, zeigt das Programm eine Fehlermeldung an, und der Benutzer kann eine andere Datei wählen. |
 
 ---
@@ -86,11 +88,14 @@
 |---|---|
 | D027 | Nach dem Einlesen zeigt das Programm die ersten 5 Funkverbindungen mit allen verfügbaren Spalten. Als Spaltenüberschriften dienen beim ADIF-Format die Feldnamen, beim Cabrillo-Format die Feldnummern der QSO-Zeile (1 = erstes Feld nach `QSO:`) und beim CSV-Format die Namen aus der Kopfzeile, sofern vorhanden, ersatzweise Buchstaben (1. Spalte = „A“, 2. Spalte = „B“ usw.). |
 | D028 | Bei Datenformaten mit Kopfteil (z. B. Cabrillo `CALLSIGN:`) sucht das Programm dort nach Rufzeichen und Standort der eigenen Station. Erkannte Angaben zeigt es ebenfalls an (technisch: T027). |
-| D029 | Der Benutzer gibt an:<br />(1) in welcher Spalte das Rufzeichen des Funkpartners steht,<br />(2) in welcher Spalte die Standortangabe des Funkpartners steht (Postleitzahl, Ortschaftsname oder Kantonskürzel),<br />(3) wie das eigene Rufzeichen und die Postleitzahl oder der Ortschaftsname des eigenen Standorts lauten, entweder durch Wahl einer Spalte bzw. einer Kopfangabe oder durch direkte Eingabe. |
+| D029 | Der Benutzer gibt an:<br />(1) in welcher Spalte das Rufzeichen des Funkpartners steht,<br />(2) in welcher Spalte die Standortangabe des Funkpartners steht (Postleitzahl, Ortschaftsname oder Kantonskürzel),<br />(3) wie das eigene Rufzeichen und die Standortangabe des eigenen Standorts lauten, entweder durch Wahl einer Spalte bzw. einer Kopfangabe oder durch direkte Eingabe. |
+| D029A | Zusätzlich gibt der Benutzer an, in welchen Spalten Band, Mode und Submode stehen. Diese Angaben sind freiwillig; sie werden für den Filter (D051) und die Beschriftung (D052) gebraucht. |
+| D029B | Eigenes Rufzeichen und eigener Standort werden für jede Funkverbindung einzeln aus der gewählten Spalte gelesen, das Rufzeichen mit Vorsatz und Zusatz so, wie es im Log steht. Eine direkte Eingabe gilt für alle Funkverbindungen des Logs. |
 | D030 | (Wunsch) Das Programm erkennt am Format der Inhalte die richtigen Spalten selbst und schlägt sie vor. Der Benutzer muss die Zuordnung dann bestätigen oder ändern. |
 | D031 | Haben nicht alle Spalten im Fenster Platz, erscheint ein horizontaler Scrollbalken. |
 | D032 | Mit zwei Knöpfen blättert der Benutzer in der Anzeige um jeweils 5 Funkverbindungen vorwärts bzw. rückwärts. Am Anfang des Logs ist der Knopf „zurück“ deaktiviert, am Ende des Logs der Knopf „vorwärts“. |
 | D033 | Zu D030: Das Programm schlägt eine Spalte nur dann vor, wenn mindestens 70 % ihrer nicht leeren Zellen dem erwarteten Inhalt entsprechen (Rufzeichen, Postleitzahl, Ortschaftsname oder Kantonskürzel). So verhindern einzelne falsch erfasste Einträge die Erkennung nicht. Die Erkennungsregeln stehen in T025 bis T028. |
+| D033A | Zu D030, eigenes Rufzeichen: Enthält ein ADIF-Log das Feld `STATION_CALLSIGN`, wird immer dieses vorgeschlagen. Sonst schlägt das Programm eine Spalte nur vor, wenn jede nicht leere Zelle ein Wort im Rufzeichenformat enthält und dieses Rufzeichen ohne Vorsatz und Zusatz in allen Zellen gleich ist. Weitere Wörter, Vorsatz, Zusatz und Gross-/Kleinschreibung dürfen sich unterscheiden (z. B. `Pepe HB9EVT`, `PEPE HB9EVT`, `Pepe HB9EVT/P`, `DL/HB9EVT`). Die 70-%-Regel nach D033 gilt hier nicht. |
 | D034 | Hat der Benutzer alle Angaben gemacht, bestätigt er mit einem Knopf, dass alle Angaben stimmen. Erst danach wird die Karte gezeichnet. |
 
 ---
@@ -102,9 +107,16 @@
 | Nr. | Funktion |
 |---|---|
 | D035 | Der Standort einer Funkstation ist der Standort ihrer Ortschaft. Er wird aus der Postleitzahl oder dem Ortschaftsnamen bestimmt (Datenquelle: T008). |
+| D035A | Als Ortschaftsname gelten auch die Namen der politischen Gemeinden (z. B. `Matten bei Interlaken`). |
+| D035B | Beim Vergleich der Namen gelten folgende Schreibweisen als gleich: `b.` = `bei`; `St.` = `Sankt` = `Saint`; `S.` = `San` = `Sant'`; `Sta.` = `Santa`. Gross-/Kleinschreibung und Akzente spielen keine Rolle. |
+| D035C | Erkannt werden auch Ortsnamen in anderen Sprachen (z. B. `Genf`, `Neuenburg`, `Sitten`, `Coire`), und die Teile von zweisprachigen Namen einzeln (z. B. `Biel` und `Bienne` für `Biel/Bienne`; technisch: T008B). |
 | D036 | Gibt es zu einer Postleitzahl oder zu einem Ortschaftsnamen mehrere Einträge (z. B. `1000` mit `Lausanne 25`, `Lausanne 26`, `Lausanne 27`), so gilt als Standort die Mitte aller dieser Einträge. |
 | D037 | Ist die Standortangabe ein Kantonskürzel, liegt der Standort in der Mitte der Kantonsfläche (technisch: T038). |
-| D038 | Kann für eine oder mehrere Funkverbindungen kein Standort bestimmt werden, werden deren Rufzeichen ohne Verbindungsstrich in einer Zeile am unteren Rand der Karte aufgelistet. Zudem meldet das Programm die Anzahl solcher Verbindungen und zeigt sie in einer Liste an. |
+| D037A | Statt des Kantonskürzels kann auch der Name des Kantons stehen, auf Deutsch, Französisch, Italienisch, Rätoromanisch oder Englisch (z. B. `Tessin`, `Ticino`, `Wallis`, `Valais`; technisch: T038A). Ist der Name zugleich ein Ortschaftsname (z. B. `Genf`, `Bern`, `Zug`), gilt er als Ortschaft; als Kanton gilt er nur mit vorangestelltem `Kanton`, `canton`, `cantone` oder `chantun` (z. B. `Kanton Bern`). |
+| D038 | Kann für eine oder mehrere Funkverbindungen kein Standort bestimmt werden, werden deren Rufzeichen ohne Verbindungsstrich in einer Zeile am unteren Rand der Karte aufgelistet. Zudem meldet das Programm die Anzahl solcher Verbindungen und zeigt sie in einer Liste an. Dies gilt auch, wenn der eigene Standort einer Funkverbindung nicht bestimmt werden kann. |
+| D038A | Gibt es Funkverbindungen ohne eindeutigen Standort, fragt das Programm vor dem Zeichnen, ob der Benutzer die Standorte präzisieren will. Bejaht er, zeigt es eine Tabelle mit allen nicht zuweisbaren Standortangaben (die Liste nach D038). Gleiche Angaben stehen nur einmal in der Tabelle; die Wahl gilt für alle betroffenen Funkverbindungen.<br />-- Hat eine Angabe mehrere mögliche Standorte (z. B. `Matten`: `Matten b. Interlaken` oder `Matten (St. Stephan)`), wählt der Benutzer in einem Auswahlmenü einen der Vorschläge.<br />-- Ist eine Angabe ganz unbekannt, tippt der Benutzer in einem leeren Eingabefeld einen Ortschaftsnamen oder eine Postleitzahl ein (D038B). |
+| D038B | Zum Eingetippten sucht das Programm passende Ortschaften. Sind es höchstens 9 Ortschaften, deren Name den eingetippten Text irgendwo enthält, erscheinen sie neben dem Eingabefeld zum Anklicken. Sonst erscheinen die Ortschaften, deren Name mit dem eingetippten Text beginnt, sofern es höchstens 9 sind. Sind es auch so 10 oder mehr, erscheint keine Auswahl; eine bereits angezeigte Auswahl verschwindet wieder, wenn der Benutzer Zeichen löscht und es dadurch mehr Treffer werden. Eine Postleitzahl wird über ihren Anfang gesucht. |
+| D038C | Nach der Tabelle zeichnet das Programm alle Funkverbindungen, deren Standort nun eindeutig ist. Die Rufzeichen der weiterhin unklaren Funkverbindungen stehen in der Statuszeile und nach D038 am unteren Rand der Karte. |
 
 ---
 
@@ -114,20 +126,25 @@
 
 | Nr. | Funktion |
 |---|---|
-| D039 | Das Programm zeichnet eine Karte der Schweiz und des Fürstentums Liechtenstein mit Landes- und Kantonsgrenzen, Seen, den Flüssen Rhein, Rhone, Aare, Reuss, Limmat, Inn und Ticino sowie den 50 grössten Städten der Schweiz. Die Städte sind beschriftet. |
+| D039 | Das Programm zeichnet eine Karte der Schweiz und des Fürstentums Liechtenstein mit Landes- und Kantonsgrenzen, Seen, den Flüssen Rhein, Rhone, Aare, Reuss, Limmat, Inn und Ticino sowie ausgewählten Ortschaften (D041). Die Ortschaften sind beschriftet. |
 | D040 | Seen an der Landesgrenze (z. B. Genfersee, Bodensee, Lago Maggiore, Lago di Lugano) werden ganz gezeichnet, auch der Teil ausserhalb der Schweiz. |
-| D041 | Die Liste der 50 grössten Städte wird bei der Entwicklung des Programms einmalig ermittelt und für die Karte aufbereitet. Eine erneute Aufbereitung in späteren Versionen ist nicht vorgesehen, auch nicht über den Knopf „Daten aktualisieren“ (D017). |
+| D041 | Die Ortschaften auf der Karte werden pro Kanton nach folgender Regel ausgewählt (technisch: T009A):<br />(1) Jeder Kanton erhält in jedem Fall seine grösste Gemeinde und seinen Hauptort; das kann dieselbe Gemeinde sein.<br />(2) Die Anzahl Ortschaften pro Kanton hängt von der Kantonsfläche ab: unter 500 km² 1, unter 1000 km² 2, unter 2000 km² 3, unter 4000 km² 4, sonst 5. Die Ortschaften nach (1) zählen mit, werden aber auch dann gezeichnet, wenn sie die Anzahl überschreiten.<br />(3) Freie Plätze werden mit den grössten weiteren Gemeinden ab 3000 Einwohnern gefüllt, sofern sie mindestens 12 km von allen bereits gewählten Ortschaften entfernt liegen.<br />(4) Für Liechtenstein wird Vaduz gezeichnet.<br />Die Liste wird bei der Entwicklung des Programms einmalig ermittelt und für die Karte aufbereitet. Eine erneute Aufbereitung in späteren Versionen ist nicht vorgesehen, auch nicht über den Knopf „Daten aktualisieren“ (D017). |
+| D041A | Die Beschriftung steht rechts vom Punkt. Liegen zwei Ortschaften weniger als 12 km auseinander (nur bei Ortschaften nach D041 (1) möglich), stehen die Beschriftungen links und rechts der Punkte oder, wenn die Ortschaften eher übereinander liegen, oberhalb und unterhalb, damit beide lesbar sind (z. B. Allschwil/Basel, Appenzell/Schwende-Rüte). |
+| D041B | Als Name und Standort einer Gemeinde gilt die Ortschaft mit gleichem Namen (auch mit einem Teil des Namens, z. B. Ilanz für Ilanz/Glion). Hat eine zusammengelegte Gemeinde keine solche Ortschaft, gilt ihre grösste Ortschaft mit deren Namen (z. B. Näfels für Glarus Nord). |
 | D042 | Eingezeichnet werden der eigene Standort mit dem eigenen Rufzeichen (D029) und die Standorte der Funkpartner mit deren Rufzeichen. |
-| D043 | Liegen mehrere Funkpartner am selben Standort, stehen ihre Rufzeichen untereinander bei der Markierung. |
+| D042A | Enthält das Log mehrere eigene Standorte (z. B. erster Tag `HB9EVT` in Frutigen, zweiter Tag `HB9EVT/P` in Thun; D029B), werden alle eigenen Standorte eingezeichnet. |
+| D043 | Liegen mehrere Funkpartner am selben Standort, stehen ihre Rufzeichen untereinander bei der Markierung. Dasselbe gilt für mehrere eigene Rufzeichen am selben eigenen Standort (z. B. `HB9EVT` und `HB9EVT/P`). |
 | D044 | Jeder Standort erhält an der Stelle der Ortschaft eine Markierung. Der Benutzer wählt die Art der Markierung: Fähnchen, Punkt, Kreis oder Kreuz. |
-| D045 | Ein Strich verbindet den eigenen Standort mit dem Standort jedes Funkpartners. Der Benutzer wählt die Art des Strichs: gerade oder leicht gebogen. |
-| D046 | Mehrere Verbindungen mit demselben Funkpartner (z. B. auf verschiedenen Bändern) ergeben nur einen Strich. |
+| D045 | Ein Strich verbindet den eigenen Standort der jeweiligen Funkverbindung mit dem Standort des Funkpartners. Der Benutzer wählt die Art des Strichs: gerade oder leicht gebogen. |
+| D046 | Mehrere Verbindungen mit demselben Funkpartner vom selben eigenen Standort aus (z. B. auf verschiedenen Bändern) ergeben nur einen Strich. Wurde derselbe Funkpartner von zwei eigenen Standorten aus gearbeitet, ergibt das zwei Striche. |
 | D047 | Die Karte enthält die Quellenangabe der Kartendaten (`© swisstopo`, T011). |
-| D048 | Die Karte zeigt zudem den Programmnamen, die Version (D012), den Autor und die URL der Bezugsquelle des Programms (vgl. D901). |
+| D048 | Die Karte zeigt zudem den Programmnamen, die Version (D012), den Autor und die URL der Bezugsquelle des Programms (https://github.com/pepe-hb9evt/Log2SwissMap). |
 | D049 | Die Karte wird in der Benutzeroberfläche angezeigt. Ein Knopf vergrössert sie auf Bildschirmgrösse. |
+| D049A | In der Anzeige auf Bildschirmgrösse steht oben links der Hinweis „Press ESC to return“. Mit der Taste ESC kehrt der Benutzer zur normalen Anzeige zurück. |
 | D050 | Ein Knopf exportiert die angezeigte Karte als PNG-Datei. |
 | D051 | Der Benutzer kann die Karte nach Band und nach Mode filtern: Angezeigt werden nur die Verbindungen auf den gewählten Bändern bzw. in den gewählten Modes. |
-| D052 | Mit je einem Knopf wählt der Benutzer, ob auf der Karte hinter dem Rufzeichen in Klammern das Band, der Mode oder beides angezeigt wird. Bei mehreren Verbindungen mit demselben Funkpartner (D046) werden alle Bänder bzw. Modes aufgeführt, zuerst die Bänder, dann die Modes, z. B. `HB9ZZA (2m, 70cm, FM)`. |
+| D051A | Im Filter nach Mode erscheint der Mode allein, wenn kein Submode angegeben ist, sonst die Kombination in der Form `Mode\Submode` (z. B. `MFSK`, `MFSK\FT4`, `MFSK\FT8`). Jede Kombination ist ein eigener Eintrag. |
+| D052 | Mit je einem Knopf wählt der Benutzer, ob auf der Karte hinter dem Rufzeichen in Klammern das Band, der Mode oder beides angezeigt wird. Ist ein Submode angegeben, wird statt des Modes der Submode angezeigt (z. B. `FT8` statt `MFSK`). Bei mehreren Verbindungen mit demselben Funkpartner (D046) werden alle Bänder bzw. Modes aufgeführt, zuerst die Bänder, dann die Modes, z. B. `HB9ZZA (2m, 70cm, FM)`. |
 
 ---
 
@@ -200,8 +217,7 @@
 
 | Nr. | Funktion |
 |---|---|
-| D901 | Zu D048: Wie lautet die URL der Bezugsquelle des Programms? |
-| D902 | Zu D039: Gilt als „Stadt“ die politische Gemeinde (dann gehören z. B. auch Köniz, Vernier oder Emmen zu den 50 grössten), oder ist eine andere Abgrenzung gemeint? |
+| – | (keine) |
 
 ---
 

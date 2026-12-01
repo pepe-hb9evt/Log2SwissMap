@@ -7,7 +7,7 @@ Drawing a map of Switzerland showing the amateur radio contacts from a contest l
 
 | Project phase                       |                                   |
 | ----------------------------------- | --------------------------------- |
-| We are in the **"Design phase"** | (only the user changes this line) |
+| We are in the **"Early development phase"** | (only the user changes this line) |
 
 <br>
 
@@ -58,7 +58,7 @@ Drawing a map of Switzerland showing the amateur radio contacts from a contest l
 - G13 -- If the German document and its English translation differ in content, point this out to the user.
 - G14 -- When files or folders are added, moved or removed, update the folder tree in `README_deutsch_german.md` and the affected READMEs in subfolders in the same step (`README.md` see G12).
 - G15 -- Put a deliberate blank line `<br>` before every heading. Exceptions: a heading directly below its parent heading, and the first heading of the file.
-- G16 -- A changelog is kept in `CHANGELOG_deutsch_german.md` in German. Every change to project files gets an entry.
+- G16 -- A changelog is kept in `CHANGELOG_deutsch_INTERN.md` in German. Every change to project files gets an entry.
 
 <br>
 
@@ -74,7 +74,7 @@ Drawing a map of Switzerland showing the amateur radio contacts from a contest l
 
 In addition to G09A:
 
-- P01 -- Do not make any change in the folder `data/` and all its subfolders without explicit permission for each single case.
+- P01 -- Do not make any change in the folder `data/` and all its subfolders without explicit permission for each single case. Only for editing `data/README.md` no permission is needed.
 - P01B -- Raw source files go to `data/raw/`.
 - P02 -- Third-party documents go to `docs/reference/`. Never edit them; only replace them with newer versions on the user's request.
 
@@ -89,7 +89,7 @@ In addition to G09A:
 
 ### Specification
 
-- P05 -- Every implemented function refers to its requirement number(s) in a code comment in the form `// Dnnn short description`.
+- P05 -- Every implemented function refers to its requirement number(s) in a code comment in the form `# Dnnn short description`.
 - P06 -- Open points in the specification are decided by the user. Do not implement an assumption for them without approval.
 - P07 -- The design documents are `design/Funktionsbeschreibung.md` (functional specification, requirements `Dnnn`) and `design/Technische-Umsetzung.md` (technical implementation, knowledge blocks `Tnnn`).
 
@@ -97,9 +97,10 @@ In addition to G09A:
 
 ### Code
 
-- P08 -- Plain HTML, CSS and JavaScript, no build step, no frameworks or libraries without the user's approval.
-- P09 -- The app runs fully offline from the local file system (`file://`) in current Chrome: no CDN links, no web fonts, no network requests.
-- P10 -- Tests of JavaScript code are written in JavaScript and run with Node.js, using only its built-in modules (exception to B22).
+- P08 -- Python 3.8+ with the standard library. Additional packages only with the user's approval.
+- P08A: approved is: `matplotlib` (map drawing and PNG export).
+- P09 -- The program runs fully offline. Network requests are only allowed for the button "Update data" (D017).
+- P10 -- Tests are written in Python with the standard library (`unittest`) and live in `tests/`.
 
 <br>
 
@@ -111,4 +112,4 @@ In addition to G09A:
 
 ### Testing
 
-- P12 -- Test changes in the browser (Chrome) before reporting them as done.
+- P12 -- Before reporting a change as done, run the tests in `tests/` and start the program once.
