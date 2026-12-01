@@ -8,21 +8,20 @@ Do not change the files in this folder without explicit permission (rule P01 in 
 
 ## Contents
 
-```
-data/
-├── README.md                    # This file
-├── sec-zip-list.csv             # Postal codes CH/FL with LV95 coordinates
-├── SEC2026_Relais-Liste.csv     # Relay list SEC 2026
-├── SEC2026_Relais-Liste.md      # Same relay list as a Markdown table
-└── raw/                         # Unchanged source files
-    ├── ortschaftenverzeichnis_plz_2056.csv.zip       # swisstopo, postal codes, LV95
-    ├── ortschaftenverzeichnis_plz_4326.csv.zip       # swisstopo, postal codes, WGS84
-    ├── swissboundaries3d_2026-01_2056_5728.gpkg.zip  # swisstopo, administrative boundaries, LV95
-    ├── swissnames3d_2026_2056.csv.zip                # swisstopo, geographical names, LV95
-    ├── swiss-map-vector1000_2056.gpkg.zip            # swisstopo, vector map 1:1 million, LV95
-    ├── uska-hb-voice-repeaters_2026-11-18.json       # USKA, HB voice repeater list
-    └── SEC2026_relais-liste als video.mpg            # Source of the SEC relay list
-```
+| Folder and files                                   | Description                                |
+| -------------------------------------------------- | ------------------------------------------ |
+| -- README.md                                       | This file                                  |
+| -- sec-zip-list.csv                                | Postal codes CH/FL with LV95 coordinates   |
+| -- SEC2026_Relais-Liste.csv                        | Relay list SEC 2026                        |
+| -- SEC2026_Relais-Liste.md                         | Same relay list as a Markdown table        |
+| -- **raw/**                                        | Unchanged source files                     |
+| -- -- ortschaftenverzeichnis_plz_2056.csv.zip      | swisstopo, postal codes, LV95              |
+| -- -- ortschaftenverzeichnis_plz_4326.csv.zip      | swisstopo, postal codes, WGS84             |
+| -- -- swissboundaries3d_2026-01_2056_5728.gpkg.zip | swisstopo, administrative boundaries, LV95 |
+| -- -- swissnames3d_2026_2056.csv.zip               | swisstopo, geographical names, LV95        |
+| -- -- swiss-map-vector1000_2056.gpkg.zip           | swisstopo, vector map 1:1 million, LV95    |
+| -- -- uska-hb-voice-repeaters_2026-11-18.json      | USKA, HB voice repeater list               |
+| -- -- SEC2026_relais-liste als video.mpg           | Source of the SEC relay list               |
 
 <br>
 
@@ -33,7 +32,7 @@ data/
 | `sec-zip-list.csv` | Postal codes of Switzerland and Liechtenstein with locality name and LV95 coordinates (`zip;town;e;n`). Taken over from the project SEC-HTML-Logger, derived from `raw/ortschaftenverzeichnis_plz_2056.csv.zip`. |
 | `SEC2026_Relais-Liste.csv` | Relay list of the Swiss Emergency Contest 2026 (166 relays), taken over from the project SEC-HTML-Logger. Extracted by OCR from `raw/SEC2026_relais-liste als video.mpg`. |
 | `SEC2026_Relais-Liste.md` | Same relay list as a Markdown table. |
-| `raw/uska-hb-voice-repeaters_2026-11-18.json` | HB voice repeater list of the USKA (306 repeaters, data state 2026-11-18), stored unchanged as delivered by the USKA webpage. Primary source for relay locations (D058 in `design/Funktionsbeschreibung.md`). |
+| `raw/uska-hb-voice-repeaters_2026-11-18.json` | HB voice repeater list of the USKA (306 repeaters, data state 2026-11-18), stored unchanged as delivered by the USKA webpage. Primary source for relay locations (D065 in `design/Funktionsbeschreibung.md`). |
 | `raw/swissboundaries3d_2026-01_2056_5728.gpkg.zip` | National, cantonal and municipal boundaries with population per municipality, edition 2026-01. |
 | `raw/swissnames3d_2026_2056.csv.zip` | Geographical names, including peaks and hills, edition 2026. |
 | `raw/swiss-map-vector1000_2056.gpkg.zip` | Swiss Map Vector 1000 (vector map 1:1 million, data state 2025-06): lakes, rivers, boundaries and names. Covers Switzerland and the surrounding area. |
